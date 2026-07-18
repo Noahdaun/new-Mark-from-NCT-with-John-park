@@ -2,34 +2,65 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Johnpark and Mark</title>
-<style>*{box-sizing:border-box;margin:0;padding:0;}
-:root{--navy:#1e2d4a;--blue:#3b82f6;--blue-light:#dbeafe;--green:#10b981;--green-dark:#065f46;--green-light:#d1fae5;--orange:#f97316;--orange-light:#ffedd5;--beige:#f5f0ea;--beige-mid:#e8e0d4;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g500:#64748b;--g600:#475569;--card:#fff;--fs:15px;--hfs:19px;}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--g100);color:var(--navy);min-height:100vh;}
-.prog-wrap{display:flex;align-items:center;gap:10px;padding:8px 12px;}
-.prog-bar-wrap{flex:1;height:5px;background:var(--g200);border-radius:99px;overflow:hidden;}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),#818cf8);border-radius:99px;transition:width .5s;}
-#vert{display:block;}#vert.off{display:none;}
-.vert-top{position:sticky;top:0;z-index:100;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:0 0 18px 18px;}
-.vert-top iframe{width:100%;height:28vh;max-height:220px;border:none;display:block;}
-.vert-ctrl{padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px;}
-.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-.btn{padding:7px 13px;border-radius:9px;border:1.5px solid var(--g200);background:var(--card);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;}
-.btn.mode.on{background:var(--orange-light);color:var(--orange);}
-.btn.tr.on{background:var(--green-light);color:var(--green-dark);}
-.btn.lay{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto;}
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1e2d4a;--blue:#3b82f6;--blue-light:#dbeafe;--blue-soft:#eff6ff;
+  --beige:#f5f0ea;--beige-mid:#e8e0d4;
+  --green:#10b981;--green-light:#d1fae5;--green-dark:#065f46;
+  --orange:#f97316;--orange-light:#ffedd5;
+  --g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;
+  --card:#fff;--bg:#f7f8fa;--fs:15px;--hfs:19px;
+}
+body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--navy);}
+.hdr{background:var(--navy);color:#fff;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;}
+.hdr-l{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;}
+.hdot{width:7px;height:7px;border-radius:50%;background:var(--blue);}
+.hdr-r{font-size:11px;opacity:.4;}
+.tabs{display:flex;background:var(--g100);border-radius:9px;padding:3px;gap:3px;width:100%;}
+.tab{flex:1;padding:6px 0;border:none;background:transparent;border-radius:7px;font-size:13px;font-weight:500;color:var(--g600);cursor:pointer;transition:.13s;}
+.tab.on{background:var(--card);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;}
+.btn{display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;transition:.13s;white-space:nowrap;}
+.btn.mode{background:var(--orange-light);color:var(--orange);}
+.btn.mode.on{background:var(--orange);color:#fff;}
+.btn.tr{background:var(--green-light);color:var(--green-dark);}
+.btn.tr.on{background:var(--green-dark);color:#fff;}
+.btn.lay{background:var(--navy);color:#fff;margin-left:auto;}
+.btn.view{background:var(--g100);color:var(--g600);border:1px solid var(--g200);}
+.btn.view.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.fnt{background:var(--blue-light);color:var(--blue);}
 .fpwrap{position:relative;}
-.fpop{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--card);border:1.5px solid var(--g200);border-radius:12px;padding:12px;z-index:99;min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,.12);}
-.fpop.open{display:block;}
-.fplbl{font-size:11px;font-weight:700;color:var(--g500);margin-bottom:8px;}
-.fprow{display:flex;gap:6px;flex-wrap:wrap;}
-.fpo{padding:5px 11px;border-radius:8px;border:1.5px solid var(--g200);background:var(--g100);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+.fpop{display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:var(--card);border:1px solid var(--g200);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:10px;gap:7px;z-index:500;white-space:nowrap;flex-direction:column;}
+.fpop.open{display:flex;}
+.fplbl{font-size:11px;color:var(--g400);font-weight:600;letter-spacing:.05em;}
+.fprow{display:flex;gap:6px;}
+.fpo{padding:6px 12px;border-radius:7px;border:1.5px solid var(--g200);background:var(--g100);font-weight:600;cursor:pointer;transition:.12s;color:var(--navy);font-size:13px;}
+.fpo:hover{border-color:var(--blue);color:var(--blue);}
 .fpo.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.prog-wrap{display:flex;align-items:center;gap:10px;width:100%;}
+.prog-circle{position:relative;width:46px;height:46px;flex-shrink:0;}
+.prog-circle svg{transform:rotate(-90deg);}
+.pbg{fill:none;stroke:var(--g200);stroke-width:4;}
+.pfg{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .5s;}
+.pnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);}
+.prog-info{flex:1;}
+.prog-lbl{font-size:11px;color:var(--g400);}
+.prog-cnt{font-size:12px;font-weight:600;color:var(--navy);margin-top:1px;}
+.prog-bar{height:4px;background:var(--g200);border-radius:99px;overflow:hidden;margin-top:4px;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),#818cf8);border-radius:99px;transition:width .5s;}
+#vert{display:block;}
+#vert.off{display:none;}
+.vert-top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:0 0 18px 18px;}
+.vert-top iframe{width:100%;height:200px;border:none;display:block;}
+.vert-ctrl{padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px;}
 .sub-list{padding:8px 10px 30px;display:flex;flex-direction:column;gap:7px;}
 .sc{background:var(--card);border-radius:13px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden;}
 .sc.playing{animation:cpulse 1.4s ease-in-out infinite;}
 @keyframes cpulse{0%,100%{box-shadow:0 0 0 2.5px var(--blue),0 4px 14px rgba(59,130,246,.15);}50%{box-shadow:0 0 0 4px var(--blue),0 6px 18px rgba(59,130,246,.3);}}
+.sc.sel .spa{outline:2px solid var(--blue);outline-offset:1px;}
 .sc.done{background:#f0fdf4;}
 .sc-in{display:flex;align-items:stretch;}
 .spa{flex:1;padding:11px 13px;cursor:pointer;text-align:left;background:transparent;border:none;line-height:1.45;word-break:break-word;}
@@ -38,1169 +69,187 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 .kwrap{overflow:hidden;max-height:0;transition:max-height .25s,margin-top .2s;}
 .kwrap.open{max-height:60px;margin-top:5px;}
 .kt{font-size:calc(var(--fs) - 3px);color:var(--g600);font-style:italic;display:block;padding-top:5px;border-top:1px solid var(--blue-light);}
+.sc.done .kt{color:var(--green);border-top-color:#bbf7d0;}
 .sacts{display:flex;flex-direction:column;border-left:1px solid var(--g100);flex-shrink:0;}
 .sa{flex:1;width:42px;border:none;background:transparent;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .12s;}
-.sa:hover{background:var(--g100);}.sa.chk{color:var(--green);}.sa.hid{background:var(--g100);}.sa:first-child{border-bottom:1px solid var(--g100);}
-#horiz{display:none;}#horiz.on{display:flex;flex-direction:row;}
-.h-left{width:40%;min-width:300px;flex-shrink:0;background:var(--beige);border-right:1px solid var(--beige-mid);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden;}
+.sa:hover{background:var(--g100);}
+.sa.chk{color:var(--green);}
+.sa.hid{background:var(--g100);}
+.sa:first-child{border-bottom:1px solid var(--g100);}
+#horiz{display:none;}
+#horiz.on{display:flex;flex-direction:row;height:calc(100vh - 38px);}
+.h-left{width:40%;min-width:300px;max-width:480px;flex-shrink:0;background:var(--beige);border-right:1px solid var(--beige-mid);display:flex;flex-direction:column;overflow:hidden;}
 .h-title{padding:14px 18px 12px;background:var(--card);border-bottom:1px solid var(--beige-mid);flex-shrink:0;}
-.h-main{font-size:19px;font-weight:800;color:var(--navy);}
+.h-eye{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;}
+.h-main{font-size:19px;font-weight:800;color:var(--navy);line-height:1.2;}
 .h-sub{font-size:12px;color:var(--g400);margin-top:3px;}
-.h-vid{flex:1;display:flex;align-items:center;padding:12px 16px;min-height:0;}
-.h-vid iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:12px;}
-.h-btns{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--beige-mid);flex-shrink:0;}
-.hb{padding:7px 13px;border-radius:9px;border:1.5px solid var(--g200);background:var(--card);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;}
-.hb.mode.on{background:var(--orange-light);color:var(--orange);}
-.hb.tr.on{background:var(--green-light);color:var(--green-dark);}
-.hb.lay{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto;}
-.h-right{flex:1;overflow-y:auto;background:var(--g100);}
-.h-prog{padding:8px 14px;background:var(--card);border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;}
-.h-prog-bar{flex:1;height:5px;background:var(--g200);border-radius:99px;overflow:hidden;}
+.h-vid{flex:1;min-height:0;display:flex;align-items:center;padding:14px 16px;}
+.h-vid iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.12);}
+.h-now{margin:0 16px;background:var(--card);border:1.5px solid var(--blue-light);border-radius:12px;padding:12px 14px;flex-shrink:0;}
+.h-now-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);}
+.h-now-txt{font-size:17px;font-weight:700;color:var(--navy);line-height:1.3;margin-top:4px;}
+.h-now-txt.idle{color:var(--g400);font-size:13px;font-style:italic;font-weight:400;}
+.h-now-kor{font-size:13px;color:var(--g400);font-style:italic;margin-top:3px;}
+.h-ctrl{flex-shrink:0;padding:12px 16px 14px;background:var(--card);border-top:1px solid var(--beige-mid);display:flex;flex-direction:column;gap:8px;}
+.h-prog{display:flex;align-items:center;gap:10px;}
+.h-prog-bg{flex:1;height:5px;background:var(--g200);border-radius:99px;overflow:hidden;}
 .h-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),#818cf8);border-radius:99px;transition:width .5s;}
 .h-prog-txt{font-size:12px;color:var(--g400);white-space:nowrap;}
-.h-fpwrap{position:relative;}
-.h-fpop{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--card);border:1.5px solid var(--g200);border-radius:12px;padding:12px;z-index:99;min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,.12);}
-.h-fpop.open{display:block;}
-.h-sub-list{padding:10px 14px 30px;display:flex;flex-direction:column;gap:7px;}
-.hrow{background:var(--card);border-radius:13px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden;display:flex;align-items:stretch;}
+.h-btns{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.hb{display:flex;align-items:center;gap:5px;padding:8px 14px;border-radius:9px;border:none;font-size:12px;font-weight:600;cursor:pointer;transition:.13s;white-space:nowrap;}
+.hb.mode{background:var(--orange-light);color:var(--orange);}
+.hb.mode.on{background:var(--orange);color:#fff;}
+.hb.tr{background:var(--green-light);color:var(--green-dark);}
+.hb.tr.on{background:var(--green-dark);color:#fff;}
+.hb.view{background:var(--g100);color:var(--g600);border:1px solid var(--g200);}
+.hb.view.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.hb.lay{background:var(--navy);color:#fff;margin-left:auto;}
+.hb.fnt{background:var(--blue-light);color:var(--blue);}
+.h-right{flex:1;min-width:0;padding:10px 12px 24px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+.hrow{display:flex;align-items:center;gap:7px;border-radius:13px;}
 .hrow.playing{animation:cpulse 1.4s ease-in-out infinite;}
-.hsb{flex:1;padding:11px 13px;cursor:pointer;text-align:left;background:transparent;border:none;line-height:1.45;word-break:break-word;}
-.h-eng{display:block;font-size:var(--hfs);font-weight:500;color:var(--navy);}
-.hrow.done .h-eng{color:var(--green-dark);text-decoration:line-through;}
+.hrow.sel .hsb{outline:2.5px solid var(--blue);outline-offset:1px;}
+.hsb{flex:1;min-width:0;padding:12px 15px;border-radius:13px;border:none;background:var(--card);text-align:left;cursor:pointer;transition:background .13s;line-height:1.45;word-break:break-word;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.hsb:hover{background:var(--blue-soft);}
+.hsb.done{background:#f0fdf4;}
+.h-eng{display:block;font-size:var(--hfs);font-weight:600;color:var(--navy);}
+.hsb.done .h-eng{color:var(--green-dark);text-decoration:line-through;}
 .hkwrap{overflow:hidden;max-height:0;transition:max-height .25s,margin-top .2s;}
 .hkwrap.open{max-height:60px;margin-top:5px;}
-.hkt{font-size:calc(var(--hfs) - 4px);color:var(--g600);font-style:italic;display:block;padding-top:5px;border-top:1px solid var(--blue-light);}
-.hacts{display:flex;flex-direction:column;border-left:1px solid var(--g100);flex-shrink:0;}
-.ha{flex:1;width:48px;border:none;background:transparent;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .12s;}
-.ha:hover{background:var(--g100);}.ha.chk{color:var(--green);}.ha.hid{background:var(--g100);}.ha:first-child{border-bottom:1px solid var(--g100);}</style>
+.hkt{font-size:calc(var(--hfs) - 5px);color:var(--g400);font-style:italic;display:block;padding-top:5px;border-top:1px solid var(--blue-light);}
+.hsb.done .hkt{color:var(--green);border-top-color:#bbf7d0;}
+.hacts{display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
+.ha{width:42px;height:42px;border:1px solid var(--g200);background:var(--card);border-radius:9px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.12s;}
+.ha:hover{background:var(--blue-soft);}
+.ha.chk{color:var(--green);}
+.ha.hid{background:var(--g100);}
+</style>
 </head>
 <body>
+<div class="hdr">
+  <div class="hdr-l"><div class="hdot"></div>Speaking Gym <span style="opacity:.45;font-weight:400;font-size:12px">with Noah</span></div>
+  <div class="hdr-r">Rachel Works On Her Gossiping Problem · Friends</div>
+</div>
 <div id="vert">
-<div class="vert-top">
-<iframe id="pv" src="https://www.youtube.com/embed/iuHl52flWm4?enablejsapi=1" allow="autoplay" allowfullscreen></iframe>
-<div class="vert-ctrl">
-<div class="prog-wrap"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle id="pfg" cx="21" cy="21" r="19" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round" transform="rotate(-90 21 21)"/></svg><div style="flex:1"><div class="prog-bar-wrap"><div class="prog-fill" id="pbar" style="width:0%"></div></div><div style="font-size:11px;color:var(--g500);margin-top:3px;" id="pcnt">0 / 0 문장</div></div><div id="ppct" style="font-size:18px;font-weight:800;color:var(--blue);">0%</div></div>
-<div class="btns">
-<button class="btn mode" id="v-mode">▶ 한줄</button>
-<button class="btn tr" id="v-tr">번역</button>
-<div class="fpwrap"><button class="btn fnt" id="v-fnt">가 글자</button><div class="fpop" id="fpop"><div class="fplbl">글자 크기</div><div class="fprow"><button class="fpo" data-s="13">작게</button><button class="fpo on" data-s="15">보통</button><button class="fpo" data-s="18">크게</button><button class="fpo" data-s="21">아주 크게</button></div></div></div>
-<button class="btn" id="v-hide" onclick="toggleHideAll()">🙈 자막가리기</button>
-<button class="btn lay" id="v-lay">가로</button>
-</div></div></div>
-<div class="sub-list" id="sv"></div>
+  <div class="vert-top">
+    <iframe id="pv" src="https://www.youtube.com/embed/iuHl52flWm4?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <div class="vert-ctrl">
+      <div class="prog-wrap">
+        <div class="prog-circle">
+          <svg width="46" height="46" viewBox="0 0 46 46">
+            <circle class="pbg" cx="23" cy="23" r="19"/>
+            <circle class="pfg" id="pfg" cx="23" cy="23" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/>
+          </svg>
+          <div class="pnum" id="ppct">0%</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-lbl">학습 진행률</div>
+          <div class="prog-cnt" id="pcnt">0 / 31 문장</div>
+          <div class="prog-bar"><div class="prog-fill" id="pbar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn mode" id="v-mode">▶ 한줄</button>
+        <button class="btn tr" id="v-tr">번역</button>
+        <div class="fpwrap">
+          <button class="btn fnt" id="v-fnt">가 글자</button>
+          <div class="fpop" id="fpop">
+            <div class="fplbl">글자 크기</div>
+            <div class="fprow">
+              <button class="fpo" data-s="13">작게</button>
+              <button class="fpo on" data-s="15">보통</button>
+              <button class="fpo" data-s="18">크게</button>
+              <button class="fpo" data-s="21">아주 크게</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn" id="v-hide" onclick="toggleHideAll()">🙈 자막가리기</button>
+        <button class="btn lay" id="v-lay">가로</button>
+      </div>
+    </div>
+  </div>
+  <div class="sub-list" id="sv"></div>
 </div>
 <div id="horiz">
-<div class="h-left">
-<div class="h-title"><div class="h-main">Johnpark and Mark</div><div class="h-sub" style="display:block">Youtube</div></div>
-<div class="h-vid"><iframe id="ph" src="https://www.youtube.com/embed/iuHl52flWm4?enablejsapi=1" allow="autoplay" allowfullscreen></iframe></div>
-<div class="h-btns">
-<button class="hb mode" id="h-mode">▶ 한줄</button>
-<button class="hb tr" id="h-tr">번역</button>
-<div class="h-fpwrap"><button class="hb fnt" id="h-fnt">가 글자</button><div class="h-fpop" id="h-fpop"><div class="fplbl">글자 크기</div><div class="fprow"><button class="h-fpo fpo" data-s="15">작게</button><button class="h-fpo fpo on" data-s="19">보통</button><button class="h-fpo fpo" data-s="23">크게</button><button class="h-fpo fpo" data-s="27">아주 크게</button></div></div></div>
-<button class="hb" id="h-hide" onclick="toggleHideAll()">🙈 자막가리기</button>
-<button class="hb lay" id="h-lay">세로</button>
-</div></div>
-<div class="h-right">
-<div class="h-prog"><div class="h-prog-bar"><div class="h-prog-fill" id="hpbar" style="width:0%"></div></div><div class="h-prog-txt" id="hptxt">0%</div></div>
-<div class="h-sub-list" id="sh"></div>
-</div></div>
+  <div class="h-left">
+    <div class="h-title">
+      <div class="h-eye">Speaking Gym with Noah</div>
+      <div class="h-main">Rachel Works On Her Gossiping Problem</div>
+      <div class="h-sub">Friends</div>
+    </div>
+    <div class="h-vid">
+      <iframe id="ph" src="https://www.youtube.com/embed/iuHl52flWm4?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+
+    <div class="h-ctrl">
+      <div class="h-prog">
+        <div class="h-prog-bg"><div class="h-prog-fill" id="hpbar" style="width:0%"></div></div>
+        <div class="h-prog-txt" id="hptxt">0%</div>
+      </div>
+      <div class="h-btns">
+        <button class="hb mode" id="h-mode">▶ 한줄</button>
+        <button class="hb tr" id="h-tr">번역</button>
+        <div class="fpwrap">
+          <button class="hb fnt" id="h-fnt">가 글자</button>
+          <div class="fpop" id="h-fpop">
+            <div class="fplbl">글자 크기</div>
+            <div class="fprow">
+              <button class="h-fpo fpo" data-s="15">작게</button>
+              <button class="h-fpo fpo on" data-s="19">보통</button>
+              <button class="h-fpo fpo" data-s="23">크게</button>
+              <button class="h-fpo fpo" data-s="27">아주 크게</button>
+            </div>
+          </div>
+        </div>
+        <button class="hb" id="h-hide" onclick="toggleHideAll()">🙈 자막가리기</button>
+        <button class="hb lay" id="h-lay">세로</button>
+      </div>
+    </div>
+  </div>
+  <div class="h-right" id="sh"></div>
+</div>
 <script>
-const SUBS=[
-  {
-    "start": 128.57,
-    "end": 129.63,
-    "text": "Let's have a little small talk.",
-    "kor": "가벼운 잡담 좀 해볼까요."
-  },
-  {
-    "start": 130.56,
-    "end": 133.49,
-    "text": "Do you speak English often these days?",
-    "kor": "요즘 영어 자주 써요?"
-  },
-  {
-    "start": 133.65,
-    "end": 134.89,
-    "text": "Unless I'm speaking to like..",
-    "kor": "뭐 말하자면 누군가와 얘기할 때 빼고는.."
-  },
-  {
-    "start": 134.9,
-    "end": 138.2,
-    "text": "another member who's from America or something.",
-    "kor": "미국 출신 멤버랑 얘기할 때 정도요."
-  },
-  {
-    "start": 138.21,
-    "end": 139.56,
-    "text": "But even with that member,",
-    "kor": "근데 그 멤버랑도,"
-  },
-  {
-    "start": 139.79,
-    "end": 142.4,
-    "text": "we.. ah.. ended up speaking in Korean more often these days.",
-    "kor": "요즘엔 결국 한국어로 더 많이 얘기하게 되더라고요."
-  },
-  {
-    "start": 142.41,
-    "end": 143.22,
-    "text": "Right.",
-    "kor": "그렇죠."
-  },
-  {
-    "start": 143.23,
-    "end": 144.12,
-    "text": "I think that's what happens.",
-    "kor": "그렇게 되는 것 같아요."
-  },
-  {
-    "start": 144.13,
-    "end": 144.9,
-    "text": "You know when in Rome right?",
-    "kor": "로마에 가면 로마법을 따라야죠, 그렇죠?"
-  },
-  {
-    "start": 146.49,
-    "end": 148.42,
-    "text": "(This is like..) Over 10 years now since.",
-    "kor": "이게 벌써.. 10년이 넘었죠."
-  },
-  {
-    "start": 148.51,
-    "end": 150.6,
-    "text": "Since you've moved to Korea.",
-    "kor": "한국으로 이사 온 지요."
-  },
-  {
-    "start": 192.75,
-    "end": 193.53,
-    "text": "You want to take turns?",
-    "kor": "번갈아 할래요?"
-  },
-  {
-    "start": 193.65,
-    "end": 194.64,
-    "text": "no no no no no you sure?",
-    "kor": "아니에요 아니에요, 괜찮아요?"
-  },
-  {
-    "start": 194.68,
-    "end": 195.59,
-    "text": "No I got it, I got it.",
-    "kor": "아니요, 제가 할게요, 제가 할게요."
-  },
-  {
-    "start": 196.35,
-    "end": 196.62,
-    "text": "Wait,",
-    "kor": "잠깐,"
-  },
-  {
-    "start": 196.86,
-    "end": 199.87,
-    "text": "Is Small Talks are they all in English?",
-    "kor": "스몰 토크는 전부 영어로 진행되나요?"
-  },
-  {
-    "start": 199.88,
-    "end": 201.61,
-    "text": "Well you're the second guest actually.",
-    "kor": "사실 두 번째 게스트예요."
-  },
-  {
-    "start": 201.62,
-    "end": 203.06,
-    "text": "After Robert pattinson?",
-    "kor": "로버트 패틴슨 다음으로요?"
-  },
-  {
-    "start": 203.76,
-    "end": 205.12,
-    "text": "I actually saw that.",
-    "kor": "그거 실제로 봤어요."
-  },
-  {
-    "start": 205.13,
-    "end": 206.06,
-    "text": "I'm the second guest!",
-    "kor": "제가 두 번째 게스트네요!"
-  },
-  {
-    "start": 206.07,
-    "end": 207.45,
-    "text": "Thank you for being on the show.",
-    "kor": "출연해줘서 고마워요."
-  },
-  {
-    "start": 207.72,
-    "end": 209.16,
-    "text": "I'm glad to be here actually.",
-    "kor": "사실 여기 오게 돼서 기쁘네요."
-  },
-  {
-    "start": 224.61,
-    "end": 225.81,
-    "text": "From a very young age",
-    "kor": "아주 어릴 때부터"
-  },
-  {
-    "start": 226.06,
-    "end": 231,
-    "text": "you were preparing to be an artist and you became an artist.",
-    "kor": "아티스트가 되려고 준비했고, 아티스트가 됐잖아요."
-  },
-  {
-    "start": 231.33,
-    "end": 232.26,
-    "text": "That's been your whole life.",
-    "kor": "그게 인생 전부였던 거죠."
-  },
-  {
-    "start": 232.56,
-    "end": 234.39,
-    "text": "yeah yeah yeah.",
-    "kor": "맞아요 맞아요 맞아요."
-  },
-  {
-    "start": 234.73,
-    "end": 235.59,
-    "text": "What's that like?",
-    "kor": "어떤 느낌이에요?"
-  },
-  {
-    "start": 235.6,
-    "end": 236.97,
-    "text": "Cause I never had that you know",
-    "kor": "저는 그런 게 없었거든요,"
-  },
-  {
-    "start": 237.11,
-    "end": 240.12,
-    "text": "I was a very ordinary college kid",
-    "kor": "저는 평범한 대학생이었어요."
-  },
-  {
-    "start": 240.42,
-    "end": 241.57,
-    "text": "I admire that.",
-    "kor": "그게 부러워요."
-  },
-  {
-    "start": 241.98,
-    "end": 243.55,
-    "text": "Because I don't think I ever had that.",
-    "kor": "저는 그런 게 없었던 것 같아서요."
-  },
-  {
-    "start": 244.62,
-    "end": 247.34,
-    "text": "I don't regret any of the decisions that I've made.",
-    "kor": "제가 내린 결정들을 후회하지 않아요."
-  },
-  {
-    "start": 248.01,
-    "end": 250.05,
-    "text": "I always do fantasize about",
-    "kor": "항상 상상은 해요,"
-  },
-  {
-    "start": 250.29,
-    "end": 253.11,
-    "text": "what it'd be like if I came a little later.",
-    "kor": "좀 더 늦게 왔다면 어땠을까 하고요."
-  },
-  {
-    "start": 253.59,
-    "end": 256.5,
-    "text": "Because I don't think I was fully established before.",
-    "kor": "예전엔 완전히 자리잡지 못했던 것 같아서요."
-  },
-  {
-    "start": 256.65,
-    "end": 259.08,
-    "text": "It's been recent since I feel like",
-    "kor": "최근에서야 그런 느낌이 드는데,"
-  },
-  {
-    "start": 259.1,
-    "end": 260.72,
-    "text": "Okay, I kind of know myself now.",
-    "kor": "이제 나 자신을 좀 알게 된 것 같다고요."
-  },
-  {
-    "start": 260.73,
-    "end": 262.9,
-    "text": "I see, You mean, established as in..",
-    "kor": "아, 그러니까, 자리잡았다는 게.."
-  },
-  {
-    "start": 263.2,
-    "end": 265.08,
-    "text": "as a person I see I see.",
-    "kor": "한 사람으로서요, 그렇군요 그렇군요."
-  },
-  {
-    "start": 265.46,
-    "end": 269.85,
-    "text": "And so that came even way later than my debut so..",
-    "kor": "데뷔보다도 훨씬 나중에 온 거니까요.."
-  },
-  {
-    "start": 350.67,
-    "end": 351.48,
-    "text": "But anyways",
-    "kor": "어쨌든,"
-  },
-  {
-    "start": 351.69,
-    "end": 356.43,
-    "text": "So becoming a trainee and working towards being an artist,",
-    "kor": "연습생이 되어서 아티스트를 향해 나아가는 과정에서,"
-  },
-  {
-    "start": 356.58,
-    "end": 358.54,
-    "text": "in a totally new environment.",
-    "kor": "완전히 새로운 환경에서요."
-  },
-  {
-    "start": 358.92,
-    "end": 360.57,
-    "text": "Were there any challenges?",
-    "kor": "어려움이 있었나요?"
-  },
-  {
-    "start": 360.66,
-    "end": 364.49,
-    "text": "I think the hardest thing that I had to decide for myself",
-    "kor": "제 스스로 결정해야 했던 가장 어려운 것은,"
-  },
-  {
-    "start": 364.5,
-    "end": 368.79,
-    "text": "and this kind of links with like me establishing myself as a person.",
-    "kor": "이게 한 사람으로서 자리잡는 것과 연결되는 것 같아요."
-  },
-  {
-    "start": 369.15,
-    "end": 370.17,
-    "text": "For example I was like",
-    "kor": "예를 들면,"
-  },
-  {
-    "start": 370.32,
-    "end": 373.81,
-    "text": "Am I totally Canadian? or am I totally Korean?",
-    "kor": "나는 완전한 캐나다인인가? 아니면 완전한 한국인인가?"
-  },
-  {
-    "start": 373.82,
-    "end": 375.21,
-    "text": "And then you kinda have that..",
-    "kor": "그러면서 그런 게 생기잖아요.."
-  },
-  {
-    "start": 375.45,
-    "end": 376.54,
-    "text": "your identity as a 혼란",
-    "kor": "정체성의 혼란이요."
-  },
-  {
-    "start": 377.43,
-    "end": 379.93,
-    "text": "But then through this album, I just realized",
-    "kor": "근데 이 앨범을 통해서 깨달았어요,"
-  },
-  {
-    "start": 379.94,
-    "end": 381.81,
-    "text": "I just put all the cities that I lived in.",
-    "kor": "제가 살았던 도시들을 다 담았는데,"
-  },
-  {
-    "start": 382.06,
-    "end": 383.79,
-    "text": "and that just became who I am.",
-    "kor": "그게 바로 저 자신이 됐더라고요."
-  },
-  {
-    "start": 383.84,
-    "end": 387.32,
-    "text": "That helped me learn to love myself and love my past.",
-    "kor": "그게 나 자신을 사랑하고 내 과거를 사랑하는 걸 배우는 데 도움이 됐어요."
-  },
-  {
-    "start": 387.33,
-    "end": 390.69,
-    "text": "I'm so happy for you that this album did that for you.",
-    "kor": "그 앨범이 그렇게 해줬다니 정말 기쁘네요."
-  },
-  {
-    "start": 451.38,
-    "end": 453.54,
-    "text": "You know it's not the perfect album sonically or anything,",
-    "kor": "음악적으로 완벽한 앨범은 아닐 수 있어요,"
-  },
-  {
-    "start": 453.55,
-    "end": 456.55,
-    "text": "but it's just meaning wise to me.",
-    "kor": "하지만 저한테는 의미 면에서 그래요."
-  },
-  {
-    "start": 472.17,
-    "end": 478.39,
-    "text": "Is there disonance between 연예인 Mark and Mark from Toronto?",
-    "kor": "연예인 마크와 토론토 출신 마크 사이에 불일치가 있나요?"
-  },
-  {
-    "start": 480.07,
-    "end": 482.13,
-    "text": "I guess people could think",
-    "kor": "사람들은 생각할 수도 있죠,"
-  },
-  {
-    "start": 482.37,
-    "end": 483.8,
-    "text": "it's easy to love yourself.",
-    "kor": "자기 자신을 사랑하는 게 쉽다고요."
-  },
-  {
-    "start": 484.31,
-    "end": 486.06,
-    "text": "Because so many other people love you already.",
-    "kor": "이미 많은 사람들이 당신을 사랑하니까요."
-  },
-  {
-    "start": 486.27,
-    "end": 486.84,
-    "text": "but",
-    "kor": "근데,"
-  },
-  {
-    "start": 487.11,
-    "end": 488.96,
-    "text": "I think it's kind of just like who I am.",
-    "kor": "그냥 그게 저인 것 같아요."
-  },
-  {
-    "start": 488.98,
-    "end": 490.74,
-    "text": "like I think I'm very stubborn in a way",
-    "kor": "어떤 면에서 저는 고집이 좀 있거든요,"
-  },
-  {
-    "start": 490.86,
-    "end": 492.48,
-    "text": "even if someone compliments me",
-    "kor": "누가 칭찬해줘도,"
-  },
-  {
-    "start": 492.75,
-    "end": 493.71,
-    "text": "like i'm grateful..",
-    "kor": "감사하긴 한데.."
-  },
-  {
-    "start": 493.98,
-    "end": 496.07,
-    "text": "but then i don't really like suck it in deeply",
-    "kor": "근데 깊이 받아들이지는 않아요."
-  },
-  {
-    "start": 496.08,
-    "end": 497.51,
-    "text": "You have to feel it yourself.",
-    "kor": "스스로 느껴야 하는 거죠."
-  },
-  {
-    "start": 497.52,
-    "end": 499.78,
-    "text": "Yeah, I think that's kinda who I am.",
-    "kor": "맞아요, 그게 저인 것 같아요."
-  },
-  {
-    "start": 556.33,
-    "end": 560,
-    "text": "You've had a very busy decade",
-    "kor": "정말 바쁜 10년을 보내셨죠,"
-  },
-  {
-    "start": 560.37,
-    "end": 562.68,
-    "text": "10 years of your career.",
-    "kor": "커리어 10년이요."
-  },
-  {
-    "start": 562.92,
-    "end": 564.33,
-    "text": "what makes you work so hard?",
-    "kor": "그렇게 열심히 일하는 이유가 뭔가요?"
-  },
-  {
-    "start": 564.64,
-    "end": 565.9,
-    "text": "is there motivation behind it",
-    "kor": "뭔가 동기가 있는 건가요,"
-  },
-  {
-    "start": 565.91,
-    "end": 569.89,
-    "text": "or is it just.. sm is just like Work!",
-    "kor": "아니면 그냥.. SM이 그냥 일해! 하는 건가요?"
-  },
-  {
-    "start": 572.46,
-    "end": 573.09,
-    "text": "like a little...",
-    "kor": "좀.."
-  },
-  {
-    "start": 573.63,
-    "end": 574.5,
-    "text": "A little bit of both?",
-    "kor": "둘 다 조금씩?"
-  },
-  {
-    "start": 576.07,
-    "end": 577.59,
-    "text": "Are you a really motivated person?",
-    "kor": "정말 동기부여가 강한 사람인가요?"
-  },
-  {
-    "start": 578.83,
-    "end": 579.98,
-    "text": "I don't know how to say this in English,",
-    "kor": "영어로 어떻게 말하는지 모르겠는데,"
-  },
-  {
-    "start": 580.62,
-    "end": 585.42,
-    "text": "일복이있다",
-    "kor": "일복이 있다 (일이 끊이지 않는다)."
-  },
-  {
-    "start": 592.16,
-    "end": 594.12,
-    "text": "I happened to be in various units",
-    "kor": "여러 유닛에 있게 됐는데,"
-  },
-  {
-    "start": 595.34,
-    "end": 597.55,
-    "text": "Not a lot of people get that chance so I'm honored",
-    "kor": "많은 사람들이 그 기회를 얻지 못하니까 영광이에요."
-  },
-  {
-    "start": 602.99,
-    "end": 605.12,
-    "text": "And so I don't put the blame on anyone",
-    "kor": "그래서 아무도 탓하지 않아요,"
-  },
-  {
-    "start": 605.44,
-    "end": 609.27,
-    "text": "but I'm the type of person who when I receive a task or something",
-    "kor": "근데 저는 어떤 일을 받으면,"
-  },
-  {
-    "start": 609.41,
-    "end": 611.66,
-    "text": "I try to make sure I give my 100%",
-    "kor": "100%를 다하려고 노력해요."
-  },
-  {
-    "start": 613.86,
-    "end": 617.13,
-    "text": "'Cause I feel like it's it comes from a sense of responsibility too.",
-    "kor": "책임감에서 나오는 것 같기도 해서요."
-  },
-  {
-    "start": 617.73,
-    "end": 619.23,
-    "text": "The scary thing about 노력파 is",
-    "kor": "노력파의 무서운 점은,"
-  },
-  {
-    "start": 619.44,
-    "end": 621,
-    "text": "once you see yourself improve",
-    "kor": "자신이 발전하는 걸 보면,"
-  },
-  {
-    "start": 621.3,
-    "end": 622.08,
-    "text": "you kind of",
-    "kor": "그냥,"
-  },
-  {
-    "start": 622.59,
-    "end": 624.88,
-    "text": "get so attached to 노력해.",
-    "kor": "노력하는 것에 집착하게 된다는 거예요."
-  },
-  {
-    "start": 639.27,
-    "end": 642.2,
-    "text": "I can see it from the glistening of your eyes when you talk about work.",
-    "kor": "일 얘기할 때 눈이 반짝이는 걸 보면 알 수 있어요."
-  },
-  {
-    "start": 128.57,
-    "end": 129.63,
-    "text": "Let's have a little small talk.",
-    "kor": "가벼운 잡담 좀 해볼까요."
-  },
-  {
-    "start": 130.56,
-    "end": 133.49,
-    "text": "Do you speak English often these days?",
-    "kor": "요즘 영어 자주 써요?"
-  },
-  {
-    "start": 133.65,
-    "end": 134.89,
-    "text": "Unless I'm speaking to like..",
-    "kor": "뭐 말하자면 누군가와 얘기할 때 빼고는.."
-  },
-  {
-    "start": 134.9,
-    "end": 138.2,
-    "text": "another member who's from America or something.",
-    "kor": "미국 출신 멤버랑 얘기할 때 정도요."
-  },
-  {
-    "start": 138.21,
-    "end": 139.56,
-    "text": "But even with that member,",
-    "kor": "근데 그 멤버랑도,"
-  },
-  {
-    "start": 139.79,
-    "end": 142.4,
-    "text": "we.. ah.. ended up speaking in Korean more often these days.",
-    "kor": "요즘엔 결국 한국어로 더 많이 얘기하게 되더라고요."
-  },
-  {
-    "start": 142.41,
-    "end": 143.22,
-    "text": "Right.",
-    "kor": "그렇죠."
-  },
-  {
-    "start": 143.23,
-    "end": 144.12,
-    "text": "I think that's what happens.",
-    "kor": "그렇게 되는 것 같아요."
-  },
-  {
-    "start": 144.13,
-    "end": 144.9,
-    "text": "You know when in Rome right?",
-    "kor": "로마에 가면 로마법을 따라야죠, 그렇죠?"
-  },
-  {
-    "start": 146.49,
-    "end": 148.42,
-    "text": "(This is like..) Over 10 years now since.",
-    "kor": "이게 벌써.. 10년이 넘었죠."
-  },
-  {
-    "start": 148.51,
-    "end": 150.6,
-    "text": "Since you've moved to Korea.",
-    "kor": "한국으로 이사 온 지요."
-  },
-  {
-    "start": 192.75,
-    "end": 193.53,
-    "text": "You want to take turns?",
-    "kor": "번갈아 할래요?"
-  },
-  {
-    "start": 193.65,
-    "end": 194.64,
-    "text": "no no no no no you sure?",
-    "kor": "아니에요 아니에요, 괜찮아요?"
-  },
-  {
-    "start": 194.68,
-    "end": 195.59,
-    "text": "No I got it, I got it.",
-    "kor": "아니요, 제가 할게요, 제가 할게요."
-  },
-  {
-    "start": 196.35,
-    "end": 196.62,
-    "text": "Wait,",
-    "kor": "잠깐,"
-  },
-  {
-    "start": 196.86,
-    "end": 199.87,
-    "text": "Is Small Talks are they all in English?",
-    "kor": "스몰 토크는 전부 영어로 진행되나요?"
-  },
-  {
-    "start": 199.88,
-    "end": 201.61,
-    "text": "Well you're the second guest actually.",
-    "kor": "사실 두 번째 게스트예요."
-  },
-  {
-    "start": 201.62,
-    "end": 203.06,
-    "text": "After Robert pattinson?",
-    "kor": "로버트 패틴슨 다음으로요?"
-  },
-  {
-    "start": 203.76,
-    "end": 205.12,
-    "text": "I actually saw that.",
-    "kor": "그거 실제로 봤어요."
-  },
-  {
-    "start": 205.13,
-    "end": 206.06,
-    "text": "I'm the second guest!",
-    "kor": "제가 두 번째 게스트네요!"
-  },
-  {
-    "start": 206.07,
-    "end": 207.45,
-    "text": "Thank you for being on the show.",
-    "kor": "출연해줘서 고마워요."
-  },
-  {
-    "start": 207.72,
-    "end": 209.16,
-    "text": "I'm glad to be here actually.",
-    "kor": "사실 여기 오게 돼서 기쁘네요."
-  },
-  {
-    "start": 224.61,
-    "end": 225.81,
-    "text": "From a very young age",
-    "kor": "아주 어릴 때부터"
-  },
-  {
-    "start": 226.06,
-    "end": 231,
-    "text": "you were preparing to be an artist and you became an artist.",
-    "kor": "아티스트가 되려고 준비했고, 아티스트가 됐잖아요."
-  },
-  {
-    "start": 231.33,
-    "end": 232.26,
-    "text": "That's been your whole life.",
-    "kor": "그게 인생 전부였던 거죠."
-  },
-  {
-    "start": 232.56,
-    "end": 234.39,
-    "text": "yeah yeah yeah.",
-    "kor": "맞아요 맞아요 맞아요."
-  },
-  {
-    "start": 234.73,
-    "end": 235.59,
-    "text": "What's that like?",
-    "kor": "어떤 느낌이에요?"
-  },
-  {
-    "start": 235.6,
-    "end": 236.97,
-    "text": "Cause I never had that you know",
-    "kor": "저는 그런 게 없었거든요,"
-  },
-  {
-    "start": 237.11,
-    "end": 240.12,
-    "text": "I was a very ordinary college kid",
-    "kor": "저는 평범한 대학생이었어요."
-  },
-  {
-    "start": 240.42,
-    "end": 241.57,
-    "text": "I admire that.",
-    "kor": "그게 부러워요."
-  },
-  {
-    "start": 241.98,
-    "end": 243.55,
-    "text": "Because I don't think I ever had that.",
-    "kor": "저는 그런 게 없었던 것 같아서요."
-  },
-  {
-    "start": 244.62,
-    "end": 247.34,
-    "text": "I don't regret any of the decisions that I've made.",
-    "kor": "제가 내린 결정들을 후회하지 않아요."
-  },
-  {
-    "start": 248.01,
-    "end": 250.05,
-    "text": "I always do fantasize about",
-    "kor": "항상 상상은 해요,"
-  },
-  {
-    "start": 250.29,
-    "end": 253.11,
-    "text": "what it'd be like if I came a little later.",
-    "kor": "좀 더 늦게 왔다면 어땠을까 하고요."
-  },
-  {
-    "start": 253.59,
-    "end": 256.5,
-    "text": "Because I don't think I was fully established before.",
-    "kor": "예전엔 완전히 자리잡지 못했던 것 같아서요."
-  },
-  {
-    "start": 256.65,
-    "end": 259.08,
-    "text": "It's been recent since I feel like",
-    "kor": "최근에서야 그런 느낌이 드는데,"
-  },
-  {
-    "start": 259.1,
-    "end": 260.72,
-    "text": "Okay, I kind of know myself now.",
-    "kor": "이제 나 자신을 좀 알게 된 것 같다고요."
-  },
-  {
-    "start": 260.73,
-    "end": 262.9,
-    "text": "I see, You mean, established as in..",
-    "kor": "아, 그러니까, 자리잡았다는 게.."
-  },
-  {
-    "start": 263.2,
-    "end": 265.08,
-    "text": "as a person I see I see.",
-    "kor": "한 사람으로서요, 그렇군요 그렇군요."
-  },
-  {
-    "start": 265.46,
-    "end": 269.85,
-    "text": "And so that came even way later than my debut so..",
-    "kor": "데뷔보다도 훨씬 나중에 온 거니까요.."
-  },
-  {
-    "start": 350.67,
-    "end": 351.48,
-    "text": "But anyways",
-    "kor": "어쨌든,"
-  },
-  {
-    "start": 351.69,
-    "end": 356.43,
-    "text": "So becoming a trainee and working towards being an artist,",
-    "kor": "연습생이 되어서 아티스트를 향해 나아가는 과정에서,"
-  },
-  {
-    "start": 356.58,
-    "end": 358.54,
-    "text": "in a totally new environment.",
-    "kor": "완전히 새로운 환경에서요."
-  },
-  {
-    "start": 358.92,
-    "end": 360.57,
-    "text": "Were there any challenges?",
-    "kor": "어려움이 있었나요?"
-  },
-  {
-    "start": 360.66,
-    "end": 364.49,
-    "text": "I think the hardest thing that I had to decide for myself",
-    "kor": "제 스스로 결정해야 했던 가장 어려운 것은,"
-  },
-  {
-    "start": 364.5,
-    "end": 368.79,
-    "text": "and this kind of links with like me establishing myself as a person.",
-    "kor": "이게 한 사람으로서 자리잡는 것과 연결되는 것 같아요."
-  },
-  {
-    "start": 369.15,
-    "end": 370.17,
-    "text": "For example I was like",
-    "kor": "예를 들면,"
-  },
-  {
-    "start": 370.32,
-    "end": 373.81,
-    "text": "Am I totally Canadian? or am I totally Korean?",
-    "kor": "나는 완전한 캐나다인인가? 아니면 완전한 한국인인가?"
-  },
-  {
-    "start": 373.82,
-    "end": 375.21,
-    "text": "And then you kinda have that..",
-    "kor": "그러면서 그런 게 생기잖아요.."
-  },
-  {
-    "start": 375.45,
-    "end": 376.54,
-    "text": "your identity as a 혼란",
-    "kor": "정체성의 혼란이요."
-  },
-  {
-    "start": 377.43,
-    "end": 379.93,
-    "text": "But then through this album, I just realized",
-    "kor": "근데 이 앨범을 통해서 깨달았어요,"
-  },
-  {
-    "start": 379.94,
-    "end": 381.81,
-    "text": "I just put all the cities that I lived in.",
-    "kor": "제가 살았던 도시들을 다 담았는데,"
-  },
-  {
-    "start": 382.06,
-    "end": 383.79,
-    "text": "and that just became who I am.",
-    "kor": "그게 바로 저 자신이 됐더라고요."
-  },
-  {
-    "start": 383.84,
-    "end": 387.32,
-    "text": "That helped me learn to love myself and love my past.",
-    "kor": "그게 나 자신을 사랑하고 내 과거를 사랑하는 걸 배우는 데 도움이 됐어요."
-  },
-  {
-    "start": 387.33,
-    "end": 390.69,
-    "text": "I'm so happy for you that this album did that for you.",
-    "kor": "그 앨범이 그렇게 해줬다니 정말 기쁘네요."
-  },
-  {
-    "start": 451.38,
-    "end": 453.54,
-    "text": "You know it's not the perfect album sonically or anything,",
-    "kor": "음악적으로 완벽한 앨범은 아닐 수 있어요,"
-  },
-  {
-    "start": 453.55,
-    "end": 456.55,
-    "text": "but it's just meaning wise to me.",
-    "kor": "하지만 저한테는 의미 면에서 그래요."
-  },
-  {
-    "start": 472.17,
-    "end": 478.39,
-    "text": "Is there disonance between 연예인 Mark and Mark from Toronto?",
-    "kor": "연예인 마크와 토론토 출신 마크 사이에 불일치가 있나요?"
-  },
-  {
-    "start": 480.07,
-    "end": 482.13,
-    "text": "I guess people could think",
-    "kor": "사람들은 생각할 수도 있죠,"
-  },
-  {
-    "start": 482.37,
-    "end": 483.8,
-    "text": "it's easy to love yourself.",
-    "kor": "자기 자신을 사랑하는 게 쉽다고요."
-  },
-  {
-    "start": 484.31,
-    "end": 486.06,
-    "text": "Because so many other people love you already.",
-    "kor": "이미 많은 사람들이 당신을 사랑하니까요."
-  },
-  {
-    "start": 486.27,
-    "end": 486.84,
-    "text": "but",
-    "kor": "근데,"
-  },
-  {
-    "start": 487.11,
-    "end": 488.96,
-    "text": "I think it's kind of just like who I am.",
-    "kor": "그냥 그게 저인 것 같아요."
-  },
-  {
-    "start": 488.98,
-    "end": 490.74,
-    "text": "like I think I'm very stubborn in a way",
-    "kor": "어떤 면에서 저는 고집이 좀 있거든요,"
-  },
-  {
-    "start": 490.86,
-    "end": 492.48,
-    "text": "even if someone compliments me",
-    "kor": "누가 칭찬해줘도,"
-  },
-  {
-    "start": 492.75,
-    "end": 493.71,
-    "text": "like i'm grateful..",
-    "kor": "감사하긴 한데.."
-  },
-  {
-    "start": 493.98,
-    "end": 496.07,
-    "text": "but then i don't really like suck it in deeply",
-    "kor": "근데 깊이 받아들이지는 않아요."
-  },
-  {
-    "start": 496.08,
-    "end": 497.51,
-    "text": "You have to feel it yourself.",
-    "kor": "스스로 느껴야 하는 거죠."
-  },
-  {
-    "start": 497.52,
-    "end": 499.78,
-    "text": "Yeah, I think that's kinda who I am.",
-    "kor": "맞아요, 그게 저인 것 같아요."
-  },
-  {
-    "start": 556.33,
-    "end": 560,
-    "text": "You've had a very busy decade",
-    "kor": "정말 바쁜 10년을 보내셨죠,"
-  },
-  {
-    "start": 560.37,
-    "end": 562.68,
-    "text": "10 years of your career.",
-    "kor": "커리어 10년이요."
-  },
-  {
-    "start": 562.92,
-    "end": 564.33,
-    "text": "what makes you work so hard?",
-    "kor": "그렇게 열심히 일하는 이유가 뭔가요?"
-  },
-  {
-    "start": 564.64,
-    "end": 565.9,
-    "text": "is there motivation behind it",
-    "kor": "뭔가 동기가 있는 건가요,"
-  },
-  {
-    "start": 565.91,
-    "end": 569.89,
-    "text": "or is it just.. sm is just like Work!",
-    "kor": "아니면 그냥.. SM이 그냥 일해! 하는 건가요?"
-  },
-  {
-    "start": 572.46,
-    "end": 573.09,
-    "text": "like a little...",
-    "kor": "좀.."
-  },
-  {
-    "start": 573.63,
-    "end": 574.5,
-    "text": "A little bit of both?",
-    "kor": "둘 다 조금씩?"
-  },
-  {
-    "start": 576.07,
-    "end": 577.59,
-    "text": "Are you a really motivated person?",
-    "kor": "정말 동기부여가 강한 사람인가요?"
-  },
-  {
-    "start": 578.83,
-    "end": 579.98,
-    "text": "I don't know how to say this in English,",
-    "kor": "영어로 어떻게 말하는지 모르겠는데,"
-  },
-  {
-    "start": 580.62,
-    "end": 585.42,
-    "text": "일복이있다",
-    "kor": "일복이 있다 (일이 끊이지 않는다)."
-  },
-  {
-    "start": 592.16,
-    "end": 594.12,
-    "text": "I happened to be in various units",
-    "kor": "여러 유닛에 있게 됐는데,"
-  },
-  {
-    "start": 595.34,
-    "end": 597.55,
-    "text": "Not a lot of people get that chance so I'm honored",
-    "kor": "많은 사람들이 그 기회를 얻지 못하니까 영광이에요."
-  },
-  {
-    "start": 602.99,
-    "end": 605.12,
-    "text": "And so I don't put the blame on anyone",
-    "kor": "그래서 아무도 탓하지 않아요,"
-  },
-  {
-    "start": 605.44,
-    "end": 609.27,
-    "text": "but I'm the type of person who when I receive a task or something",
-    "kor": "근데 저는 어떤 일을 받으면,"
-  },
-  {
-    "start": 609.41,
-    "end": 611.66,
-    "text": "I try to make sure I give my 100%",
-    "kor": "100%를 다하려고 노력해요."
-  },
-  {
-    "start": 613.86,
-    "end": 617.13,
-    "text": "'Cause I feel like it's it comes from a sense of responsibility too.",
-    "kor": "책임감에서 나오는 것 같기도 해서요."
-  },
-  {
-    "start": 617.73,
-    "end": 619.23,
-    "text": "The scary thing about 노력파 is",
-    "kor": "노력파의 무서운 점은,"
-  },
-  {
-    "start": 619.44,
-    "end": 621,
-    "text": "once you see yourself improve",
-    "kor": "자신이 발전하는 걸 보면,"
-  },
-  {
-    "start": 621.3,
-    "end": 622.08,
-    "text": "you kind of",
-    "kor": "그냥,"
-  },
-  {
-    "start": 622.59,
-    "end": 624.88,
-    "text": "get so attached to 노력해.",
-    "kor": "노력하는 것에 집착하게 된다는 거예요."
-  },
-  {
-    "start": 639.27,
-    "end": 642.2,
-    "text": "I can see it from the glistening of your eyes when you talk about work.",
-    "kor": "일 얘기할 때 눈이 반짝이는 걸 보면 알 수 있어요."
-  }
-];
+const SUBS=[{"start":128.57,"end":129.63,"text":"Let's have a little small talk.","kor":"가벼운 잡담 좀 해볼까요."},{"start":130.56,"end":133.49,"text":"Do you speak English often these days?","kor":"요즘 영어 자주 써요?"},{"start":133.65,"end":134.89,"text":"Unless I'm speaking to like..","kor":"뭐 말하자면 누군가와 얘기할 때 빼고는.."},{"start":134.9,"end":138.2,"text":"another member who's from America or something.","kor":"미국 출신 멤버랑 얘기할 때 정도요."},{"start":138.21,"end":139.56,"text":"But even with that member,","kor":"근데 그 멤버랑도,"},{"start":139.79,"end":142.4,"text":"we.. ah.. ended up speaking in Korean more often these days.","kor":"요즘엔 결국 한국어로 더 많이 얘기하게 되더라고요."},{"start":142.41,"end":143.22,"text":"Right.","kor":"그렇죠."},{"start":143.23,"end":144.12,"text":"I think that's what happens.","kor":"그렇게 되는 것 같아요."},{"start":144.13,"end":144.9,"text":"You know when in Rome right?","kor":"로마에 가면 로마법을 따라야죠, 그렇죠?"},{"start":146.49,"end":148.42,"text":"(This is like..) Over 10 years now since.","kor":"이게 벌써.. 10년이 넘었죠."},{"start":148.51,"end":150.6,"text":"Since you've moved to Korea.","kor":"한국으로 이사 온 지요."},{"start":192.75,"end":193.53,"text":"You want to take turns?","kor":"번갈아 할래요?"},{"start":193.65,"end":194.64,"text":"no no no no no you sure?","kor":"아니에요 아니에요, 괜찮아요?"},{"start":194.68,"end":195.59,"text":"No I got it, I got it.","kor":"아니요, 제가 할게요, 제가 할게요."},{"start":196.35,"end":196.62,"text":"Wait,","kor":"잠깐,"},{"start":196.86,"end":199.87,"text":"Is Small Talks are they all in English?","kor":"스몰 토크는 전부 영어로 진행되나요?"},{"start":199.88,"end":201.61,"text":"Well you're the second guest actually.","kor":"사실 두 번째 게스트예요."},{"start":201.62,"end":203.06,"text":"After Robert pattinson?","kor":"로버트 패틴슨 다음으로요?"},{"start":203.76,"end":205.12,"text":"I actually saw that.","kor":"그거 실제로 봤어요."},{"start":205.13,"end":206.06,"text":"I'm the second guest!","kor":"제가 두 번째 게스트네요!"},{"start":206.07,"end":207.45,"text":"Thank you for being on the show.","kor":"출연해줘서 고마워요."},{"start":207.72,"end":209.16,"text":"I'm glad to be here actually.","kor":"사실 여기 오게 돼서 기쁘네요."},{"start":224.61,"end":225.81,"text":"From a very young age","kor":"아주 어릴 때부터"},{"start":226.06,"end":231,"text":"you were preparing to be an artist and you became an artist.","kor":"아티스트가 되려고 준비했고, 아티스트가 됐잖아요."},{"start":231.33,"end":232.26,"text":"That's been your whole life.","kor":"그게 인생 전부였던 거죠."},{"start":232.56,"end":234.39,"text":"yeah yeah yeah.","kor":"맞아요 맞아요 맞아요."},{"start":234.73,"end":235.59,"text":"What's that like?","kor":"어떤 느낌이에요?"},{"start":235.6,"end":236.97,"text":"Cause I never had that you know","kor":"저는 그런 게 없었거든요,"},{"start":237.11,"end":240.12,"text":"I was a very ordinary college kid","kor":"저는 평범한 대학생이었어요."},{"start":240.42,"end":241.57,"text":"I admire that.","kor":"그게 부러워요."},{"start":241.98,"end":243.55,"text":"Because I don't think I ever had that.","kor":"저는 그런 게 없었던 것 같아서요."},{"start":244.62,"end":247.34,"text":"I don't regret any of the decisions that I've made.","kor":"제가 내린 결정들을 후회하지 않아요."},{"start":248.01,"end":250.05,"text":"I always do fantasize about","kor":"항상 상상은 해요,"},{"start":250.29,"end":253.11,"text":"what it'd be like if I came a little later.","kor":"좀 더 늦게 왔다면 어땠을까 하고요."},{"start":253.59,"end":256.5,"text":"Because I don't think I was fully established before.","kor":"예전엔 완전히 자리잡지 못했던 것 같아서요."},{"start":256.65,"end":259.08,"text":"It's been recent since I feel like","kor":"최근에서야 그런 느낌이 드는데,"},{"start":259.1,"end":260.72,"text":"Okay, I kind of know myself now.","kor":"이제 나 자신을 좀 알게 된 것 같다고요."},{"start":260.73,"end":262.9,"text":"I see, You mean, established as in..","kor":"아, 그러니까, 자리잡았다는 게.."},{"start":263.2,"end":265.08,"text":"as a person I see I see.","kor":"한 사람으로서요, 그렇군요 그렇군요."},{"start":265.46,"end":269.85,"text":"And so that came even way later than my debut so..","kor":"데뷔보다도 훨씬 나중에 온 거니까요.."},{"start":350.67,"end":351.48,"text":"But anyways","kor":"어쨌든,"},{"start":351.69,"end":356.43,"text":"So becoming a trainee and working towards being an artist,","kor":"연습생이 되어서 아티스트를 향해 나아가는 과정에서,"},{"start":356.58,"end":358.54,"text":"in a totally new environment.","kor":"완전히 새로운 환경에서요."},{"start":358.92,"end":360.57,"text":"Were there any challenges?","kor":"어려움이 있었나요?"},{"start":360.66,"end":364.49,"text":"I think the hardest thing that I had to decide for myself","kor":"제 스스로 결정해야 했던 가장 어려운 것은,"},{"start":364.5,"end":368.79,"text":"and this kind of links with like me establishing myself as a person.","kor":"이게 한 사람으로서 자리잡는 것과 연결되는 것 같아요."},{"start":369.15,"end":370.17,"text":"For example I was like","kor":"예를 들면,"},{"start":370.32,"end":373.81,"text":"Am I totally Canadian? or am I totally Korean?","kor":"나는 완전한 캐나다인인가? 아니면 완전한 한국인인가?"},{"start":373.82,"end":375.21,"text":"And then you kinda have that..","kor":"그러면서 그런 게 생기잖아요.."},{"start":375.45,"end":376.54,"text":"your identity as a 혼란","kor":"정체성의 혼란이요."},{"start":377.43,"end":379.93,"text":"But then through this album, I just realized","kor":"근데 이 앨범을 통해서 깨달았어요,"},{"start":379.94,"end":381.81,"text":"I just put all the cities that I lived in.","kor":"제가 살았던 도시들을 다 담았는데,"},{"start":382.06,"end":383.79,"text":"and that just became who I am.","kor":"그게 바로 저 자신이 됐더라고요."},{"start":383.84,"end":387.32,"text":"That helped me learn to love myself and love my past.","kor":"그게 나 자신을 사랑하고 내 과거를 사랑하는 걸 배우는 데 도움이 됐어요."},{"start":387.33,"end":390.69,"text":"I'm so happy for you that this album did that for you.","kor":"그 앨범이 그렇게 해줬다니 정말 기쁘네요."},{"start":451.38,"end":453.54,"text":"You know it's not the perfect album sonically or anything,","kor":"음악적으로 완벽한 앨범은 아닐 수 있어요,"},{"start":453.55,"end":456.55,"text":"but it's just meaning wise to me.","kor":"하지만 저한테는 의미 면에서 그래요."},{"start":472.17,"end":478.39,"text":"Is there disonance between 연예인 Mark and Mark from Toronto?","kor":"연예인 마크와 토론토 출신 마크 사이에 불일치가 있나요?"},{"start":480.07,"end":482.13,"text":"I guess people could think","kor":"사람들은 생각할 수도 있죠,"},{"start":482.37,"end":483.8,"text":"it's easy to love yourself.","kor":"자기 자신을 사랑하는 게 쉽다고요."},{"start":484.31,"end":486.06,"text":"Because so many other people love you already.","kor":"이미 많은 사람들이 당신을 사랑하니까요."},{"start":486.27,"end":486.84,"text":"but","kor":"근데,"},{"start":487.11,"end":488.96,"text":"I think it's kind of just like who I am.","kor":"그냥 그게 저인 것 같아요."},{"start":488.98,"end":490.74,"text":"like I think I'm very stubborn in a way","kor":"어떤 면에서 저는 고집이 좀 있거든요,"},{"start":490.86,"end":492.48,"text":"even if someone compliments me","kor":"누가 칭찬해줘도,"},{"start":492.75,"end":493.71,"text":"like i'm grateful..","kor":"감사하긴 한데.."},{"start":493.98,"end":496.07,"text":"but then i don't really like suck it in deeply","kor":"근데 깊이 받아들이지는 않아요."},{"start":496.08,"end":497.51,"text":"You have to feel it yourself.","kor":"스스로 느껴야 하는 거죠."},{"start":497.52,"end":499.78,"text":"Yeah, I think that's kinda who I am.","kor":"맞아요, 그게 저인 것 같아요."},{"start":556.33,"end":560,"text":"You've had a very busy decade","kor":"정말 바쁜 10년을 보내셨죠,"},{"start":560.37,"end":562.68,"text":"10 years of your career.","kor":"커리어 10년이요."},{"start":562.92,"end":564.33,"text":"what makes you work so hard?","kor":"그렇게 열심히 일하는 이유가 뭔가요?"},{"start":564.64,"end":565.9,"text":"is there motivation behind it","kor":"뭔가 동기가 있는 건가요,"},{"start":565.91,"end":569.89,"text":"or is it just.. sm is just like Work!","kor":"아니면 그냥.. SM이 그냥 일해! 하는 건가요?"},{"start":572.46,"end":573.09,"text":"like a little...","kor":"좀.."},{"start":573.63,"end":574.5,"text":"A little bit of both?","kor":"둘 다 조금씩?"},{"start":576.07,"end":577.59,"text":"Are you a really motivated person?","kor":"정말 동기부여가 강한 사람인가요?"},{"start":578.83,"end":579.98,"text":"I don't know how to say this in English,","kor":"영어로 어떻게 말하는지 모르겠는데,"},{"start":580.62,"end":585.42,"text":"일복이있다","kor":"일복이 있다 (일이 끊이지 않는다)."},{"start":592.16,"end":594.12,"text":"I happened to be in various units","kor":"여러 유닛에 있게 됐는데,"},{"start":595.34,"end":597.55,"text":"Not a lot of people get that chance so I'm honored","kor":"많은 사람들이 그 기회를 얻지 못하니까 영광이에요."},{"start":602.99,"end":605.12,"text":"And so I don't put the blame on anyone","kor":"그래서 아무도 탓하지 않아요,"},{"start":605.44,"end":609.27,"text":"but I'm the type of person who when I receive a task or something","kor":"근데 저는 어떤 일을 받으면,"},{"start":609.41,"end":611.66,"text":"I try to make sure I give my 100%","kor":"100%를 다하려고 노력해요."},{"start":613.86,"end":617.13,"text":"'Cause I feel like it's it comes from a sense of responsibility too.","kor":"책임감에서 나오는 것 같기도 해서요."},{"start":617.73,"end":619.23,"text":"The scary thing about 노력파 is","kor":"노력파의 무서운 점은,"},{"start":619.44,"end":621,"text":"once you see yourself improve","kor":"자신이 발전하는 걸 보면,"},{"start":621.3,"end":622.08,"text":"you kind of","kor":"그냥,"},{"start":622.59,"end":624.88,"text":"get so attached to 노력해.","kor":"노력하는 것에 집착하게 된다는 거예요."},{"start":639.27,"end":642.2,"text":"I can see it from the glistening of your eyes when you talk about work.","kor":"일 얘기할 때 눈이 반짝이는 걸 보면 알 수 있어요."}];
 const BLANKS={};
 const KEY='sg_'+btoa('iuHl52flWm4').slice(0,8);
 let st={},showKor=false,openK=new Set();
 let playing=null,paused=false,pausedIdx=null,playMode='single',tid=null;
 let pv,ph,view='all',selIdx=null,fs=15,hfs=19,layout='vert';
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY))||{};st=s.st||{};fs=s.fs||15;hfs=s.hfs||19;for(let i=0;i<SUBS.length;i++)if(!st[i])st[i]={h:false,l:false};}catch{st={};for(let i=0;i<SUBS.length;i++)st[i]={h:false,l:false};}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY))||{};st=s.st||{};fs=s.fs||15;hfs=s.hfs||19;for(let i=0;i<SUBS.length;i++)if(!st[i])st[i]={h:false,l:false};}catch{st={};}}
 function save(){localStorage.setItem(KEY,JSON.stringify({st,fs,hfs}));}
+function applyHfs(n){
+  hfs=n;document.documentElement.style.setProperty('--hfs',n+'px');
+  document.querySelectorAll('.h-fpo').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
+  save();
+}
 function applyFs(n){fs=n;document.documentElement.style.setProperty('--fs',n+'px');document.querySelectorAll('.fpo').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));save();}
-function applyHfs(n){hfs=n;document.documentElement.style.setProperty('--hfs',n+'px');document.querySelectorAll('.h-fpo').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));save();}
-function toggleHideAll(){const allHidden=Object.values(st).every(s=>s.h);Object.keys(st).forEach(k=>st[k].h=!allHidden);['v-hide','h-hide'].forEach(id=>{const btn=document.getElementById(id);if(btn)btn.textContent=allHidden?'🙈 자막가리기':'👁 자막열기';});save();layout==='horiz'?renderH():renderV();}
+function toggleHideAll(){
+  const allHidden=Object.values(st).every(s=>s.h);
+  Object.keys(st).forEach(k=>st[k].h=!allHidden);
+  ['v-hide','h-hide'].forEach(id=>{
+    const btn=document.getElementById(id);
+    if(btn)btn.textContent=allHidden?'🙈 자막가리기':'👁 자막열기';
+  });
+  save();
+  layout==='horiz'?renderH():renderV();
+}
 function prog(){const ld=Object.values(st).filter(s=>s.l).length,tot=SUBS.length;const p=tot?Math.round(ld/tot*100):0,c=2*Math.PI*19;const fg=document.getElementById('pfg');if(fg)fg.style.strokeDashoffset=c*(1-p/100);const g=id=>document.getElementById(id);if(g('ppct'))g('ppct').textContent=p+'%';if(g('pcnt'))g('pcnt').textContent=ld+' / '+tot+' 문장';if(g('pbar'))g('pbar').style.width=p+'%';if(g('hpbar'))g('hpbar').style.width=p+'%';if(g('hptxt'))g('hptxt').textContent=p+'% ('+ld+'/'+tot+')';}
+function nowPlaying(idx){const t=document.getElementById('h-txt'),k=document.getElementById('h-kor');if(!t)return;if(idx===null){t.textContent='자막을 클릭해서 시작하세요';t.classList.add('idle');if(k)k.style.display='none';return;}t.textContent=SUBS[idx].text;t.classList.remove('idle');if(k){if(showKor){k.textContent=SUBS[idx].kor;k.style.display='';}else k.style.display='none';}}
 function renderV(v){view=v||view;const div=document.getElementById('sv');div.innerHTML='';SUBS.forEach((sub,i)=>{if(view==='done'&&!st[i].l)return;const card=document.createElement('div');card.className='sc'+(i===playing?' playing':'')+(i===selIdx?' sel':'')+(st[i].l?' done':'');card.dataset.i=i;const inn=document.createElement('div');inn.className='sc-in';const pb=document.createElement('button');pb.className='spa';const es=document.createElement('span');es.className='eng';es.textContent=st[i].h?'🙈':sub.text;pb.appendChild(es);const kw=document.createElement('span');kw.className='kwrap'+(openK.has(i)?' open':'');const ks=document.createElement('span');ks.className='kt';if(showKor)ks.textContent=sub.kor;kw.appendChild(ks);pb.appendChild(kw);pb.onclick=()=>{if(showKor&&!st[i].h){openK.has(i)?openK.delete(i):openK.add(i);}doPlay(i,'v');};const acts=document.createElement('div');acts.className='sacts';const hb=document.createElement('button');hb.className='sa'+(st[i].h?' hid':'');hb.textContent='🙈';hb.onclick=e=>{e.stopPropagation();st[i].h=!st[i].h;save();renderV();};const cb=document.createElement('button');cb.className='sa'+(st[i].l?' chk':'');cb.textContent='✔';cb.onclick=e=>{e.stopPropagation();st[i].l=!st[i].l;save();renderV();prog();};acts.appendChild(hb);acts.appendChild(cb);inn.appendChild(pb);inn.appendChild(acts);card.appendChild(inn);div.appendChild(card);});prog();}
-function renderH(v){view=v||view;const div=document.getElementById('sh');div.innerHTML='';SUBS.forEach((sub,i)=>{if(view==='done'&&!st[i].l)return;const row=document.createElement('div');row.className='hrow'+(i===playing?' playing':'')+(i===selIdx?' sel':'')+(st[i].l?' done':'');row.dataset.i=i;const btn=document.createElement('button');btn.className='hsb'+(st[i].l?' done':'');const eng=document.createElement('span');eng.className='h-eng';eng.textContent=st[i].h?'🙈':sub.text;btn.appendChild(eng);const kw=document.createElement('span');kw.className='hkwrap'+(openK.has(i)?' open':'');const ks=document.createElement('span');ks.className='hkt';if(showKor)ks.textContent=sub.kor;kw.appendChild(ks);btn.appendChild(kw);btn.onclick=()=>{if(showKor&&!st[i].h){openK.has(i)?openK.delete(i):openK.add(i);}doPlay(i,'h');};const acts=document.createElement('div');acts.className='hacts';const hb=document.createElement('button');hb.className='ha'+(st[i].h?' hid':'');hb.textContent='🙈';hb.onclick=e=>{e.stopPropagation();st[i].h=!st[i].h;save();renderH();};const cb=document.createElement('button');cb.className='ha'+(st[i].l?' chk':'');cb.textContent='✔';cb.onclick=e=>{e.stopPropagation();st[i].l=!st[i].l;save();renderH();prog();};acts.appendChild(hb);acts.appendChild(cb);row.appendChild(btn);row.appendChild(acts);div.appendChild(row);});prog();}
-function scrollTo(i,m){const id=m==='v'?'sv':'sh';const container=document.getElementById(id);const row=container?.querySelector('[data-i="'+i+'"]');if(!row)return;if(m==='h'){row.scrollIntoView({behavior:'smooth',block:'center'});return;}const top=document.querySelector('.vert-top');const headerH=top?top.offsetHeight:0;const rowTop=row.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:rowTop-headerH-8,behavior:'smooth'});}
+function renderH(v){view=v||view;const div=document.getElementById('sh');div.innerHTML='';SUBS.forEach((sub,i)=>{if(view==='done'&&!st[i].l)return;const row=document.createElement('div');row.className='hrow'+(i===playing?' playing':'')+(i===selIdx?' sel':'');row.dataset.i=i;const btn=document.createElement('button');btn.className='hsb'+(st[i].l?' done':'');const eng=document.createElement('span');eng.className='h-eng';eng.textContent=st[i].h?'🙈':sub.text;btn.appendChild(eng);const kw=document.createElement('span');kw.className='hkwrap'+(openK.has(i)?' open':'');const ks=document.createElement('span');ks.className='hkt';if(showKor)ks.textContent=sub.kor;kw.appendChild(ks);btn.appendChild(kw);btn.onclick=()=>{if(showKor&&!st[i].h){openK.has(i)?openK.delete(i):openK.add(i);}doPlay(i,'h');};const acts=document.createElement('div');acts.className='hacts';const hb=document.createElement('button');hb.className='ha'+(st[i].h?' hid':'');hb.textContent='🙈';hb.onclick=e=>{e.stopPropagation();st[i].h=!st[i].h;save();renderH();};const cb=document.createElement('button');cb.className='ha'+(st[i].l?' chk':'');cb.textContent='✔';cb.onclick=e=>{e.stopPropagation();st[i].l=!st[i].l;save();renderH();prog();};acts.appendChild(hb);acts.appendChild(cb);row.appendChild(btn);row.appendChild(acts);div.appendChild(row);});prog();}
+function scrollTo(i,m){
+  const id=m==='v'?'sv':'sh';
+  const container=document.getElementById(id);
+  const row=container?.querySelector('[data-i="'+i+'"]');
+  if(!row)return;
+  if(m==='h'){row.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  // 학생 모드: sticky 헤더 높이 계산해서 두 번째 줄 위치에 오도록 스크롤
+  const top=document.querySelector('.vert-top');
+  const headerH=top?top.offsetHeight:0;
+  const rowTop=row.getBoundingClientRect().top+window.scrollY;
+  const offset=rowTop-headerH-8;
+  window.scrollTo({top:offset,behavior:'smooth'});
+}
 function doPlay(i,m){selIdx=i;const cp=m==='v'?pv:ph;const re=m==='v'?renderV:renderH;re();if(!cp?.seekTo)return;const s=cp.getPlayerState();if(playing!==i){startPlay(i,m);return;}if(s===1){cp.pauseVideo();if(tid)clearTimeout(tid);paused=true;pausedIdx=i;playing=null;re();return;}if(s===2&&paused&&pausedIdx===i){startPlay(i,m);return;}startPlay(i,m);}
 function startPlay(i,m){playing=i;paused=false;pausedIdx=null;const re=m==='v'?renderV:renderH;re();scrollTo(i,m);const cp=m==='v'?pv:ph;const s=SUBS[i].start,e=playMode==='single'?SUBS[i].end:(SUBS[i+1]?SUBS[i+1].end:SUBS[i].end);cp.seekTo(s,true);cp.playVideo();if(tid)clearTimeout(tid);tid=setTimeout(()=>{cp.pauseVideo();playing=null;re();},(e-s)*1000);}
 function toggleTr(m){showKor=!showKor;if(!showKor)openK.clear();const lbl=showKor?'번역 ✓':'번역';['v-tr','h-tr'].forEach(id=>{const b=document.getElementById(id);if(b){b.textContent=lbl;b.classList.toggle('on',showKor);}});layout==='vert'?renderV():renderH();}
@@ -1208,23 +257,22 @@ function setLayout(m){layout=m;document.getElementById('vert').classList.toggle(
 function syncMode(){const lbl=playMode==='single'?'▶ 한줄':'▶▶ 두줄';['v-mode','h-mode'].forEach(id=>{const b=document.getElementById(id);if(b){b.textContent=lbl;b.classList.toggle('on',playMode==='next');}});}
 window.onYouTubeIframeAPIReady=function(){pv=new YT.Player('pv');ph=new YT.Player('ph');};
 window.onload=function(){
-function setSubPadding(){const h=document.querySelector('.vert-top')?.offsetHeight||0;const sv=document.getElementById('sv');if(sv)sv.style.paddingTop=(h+8)+'px';}
-setSubPadding();window.addEventListener('resize',setSubPadding);
-load();applyFs(fs);applyHfs(hfs);
-document.getElementById('v-mode').onclick=()=>{playMode=playMode==='single'?'next':'single';syncMode();};
-document.getElementById('v-tr').onclick=()=>toggleTr('v');
-document.getElementById('v-lay').onclick=()=>setLayout('horiz');
-document.getElementById('v-fnt').onclick=e=>{e.stopPropagation();document.getElementById('fpop').classList.toggle('open');};
-document.querySelectorAll('.fpo').forEach(b=>b.onclick=e=>{e.stopPropagation();applyFs(+b.dataset.s);renderV();document.getElementById('fpop').classList.remove('open');});
-document.getElementById('h-mode').onclick=()=>{playMode=playMode==='single'?'next':'single';syncMode();};
-document.getElementById('h-tr').onclick=()=>toggleTr('h');
-document.getElementById('h-lay').onclick=()=>setLayout('vert');
-document.addEventListener('click',()=>{document.getElementById('fpop').classList.remove('open');document.getElementById('h-fpop')?.classList.remove('open');});
-document.getElementById('h-fnt').onclick=e=>{e.stopPropagation();document.getElementById('h-fpop').classList.toggle('open');};
-document.querySelectorAll('.h-fpo').forEach(b=>b.onclick=e=>{e.stopPropagation();applyHfs(+b.dataset.s);renderH();document.getElementById('h-fpop').classList.remove('open');});
-renderV();
-const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
-};
+  function setSubPadding(){const h=document.querySelector('.vert-top')?.offsetHeight||0;const sv=document.getElementById('sv');if(sv)sv.style.paddingTop=(h+8)+'px';}
+  setSubPadding();window.addEventListener('resize',setSubPadding);
+  load();applyFs(fs);applyHfs(hfs);
+  // 세로모드 버튼
+  document.getElementById('v-mode').onclick=()=>{playMode=playMode==='single'?'next':'single';syncMode();};
+  document.getElementById('v-tr').onclick=()=>toggleTr('v');
+  document.getElementById('v-lay').onclick=()=>setLayout('horiz');
+  document.getElementById('v-fnt').onclick=e=>{e.stopPropagation();document.getElementById('fpop').classList.toggle('open');};
+  document.querySelectorAll('.fpo').forEach(b=>b.onclick=e=>{e.stopPropagation();applyFs(+b.dataset.s);renderV();document.getElementById('fpop').classList.remove('open');});
+  // 가로모드 버튼
+  document.getElementById('h-mode').onclick=()=>{playMode=playMode==='single'?'next':'single';syncMode();};
+  document.getElementById('h-tr').onclick=()=>toggleTr('h');
+  document.getElementById('h-lay').onclick=()=>setLayout('vert');
+  document.addEventListener('click',()=>{document.getElementById('fpop').classList.remove('open');document.getElementById('h-fpop')?.classList.remove('open');});
+  document.getElementById('h-fnt').onclick=e=>{e.stopPropagation();document.getElementById('h-fpop').classList.toggle('open');};
+  document.querySelectorAll('.h-fpo').forEach(b=>b.onclick=e=>{e.stopPropagation();applyHfs(+b.dataset.s);renderH();document.getElementById('h-fpop').classList.remove('open');});renderV();const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);};
 </script>
 </body>
 </html>
